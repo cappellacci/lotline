@@ -9,7 +9,12 @@
   - ADU, per 10,000 eligible lots a year over 70 places and 498 place-years: 7,046 permits on 13.9 million lot-years gives 5.1. Weighting by market gives 7.1, by local rules 9.6, and taking out the core-city boost 1.9. The fit's place multipliers give 2.2.
   - Missing middle, over 93 places and 299 place-years: 779 buildings were built against a no-reform baseline of 862. The 46 small-baseline places built +51 over baseline; the 47 larger ones (Portland, Eugene, Grants Pass among them) −135.
   - The fitted rate of 16.6 per 10,000 a year at full effect rests on the small places and the slow ramp (these years are 7.6% of full effect). At that rate the fit's own years would show about 470 extra buildings.
-  - The finding was sent to the "Missing Middle Analysis refresh" session, which owns that model.
+  - The finding was sent to the "Missing Middle Analysis refresh" session, which owns that model. Its reply:
+    - the framing is right;
+    - three places (Portland, Eugene, Grants Pass: 158 against 340) carry the whole shortfall, and the other 90 built 19% above baseline;
+    - large places' baselines are noisy, so the group total neither confirms nor rules out an effect;
+    - the forecast's ramp share (mean 0.159) stays at the ages the fit saw.
+  - The docs and app text were reworded to drop any claim that the effect is negative or absent until Ben decides.
 - **Decisions:** none. Ben asked to write both explainers and flag the missing-middle finding ("Write both, flag MM", 2026-11-28).
 - **AI:** Claude Code wrote the step, tests, docs and app text. Checked with the tests, ruff, `lotline calibrate --check`, `params_table.py --check` and `compliance_check.py`, and in the built app (desktop and phone width) on the published results of release `app-2026-11-27`.
-- **Open / next:** the missing-middle model owner's answer on whether θ or the headline should change. The model page is already wider than a phone screen before this change (scroll width 434 at 396), which is not fixed here.
+- **Open / next:** Ben decides whether θ or the headline should change (the model owner holds both until then). A read-only check of the group total's predictive interval under φ is offered by the model owner. The model page is already wider than a phone screen before this change (scroll width 434 at 396), which is not fixed here.

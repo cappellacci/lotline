@@ -578,10 +578,23 @@ with a large baseline tells the fit little: its years swing with whether one lar
 places' rises (step 5) then carry the fit, and dividing a rise by the small full-effect exposure gives a large
 mature rate. The prior from always-allowed places is not what sets it (log SD 4.35; with no prior θ is
 0.00168). At the fitted θ, the fit's own places and years would have built θ × 283,000 ≈ 470 more buildings than
-baseline; as a group they built 83 fewer. **Read plainly, the counts do not show the reform raising building in
-these places yet.** The rate rests on the small places and on the effect still building up, which is why its
-range spans about 140-fold and why missing middle is the least certain of the three results. The finding was
-sent to the missing-middle model's owner on 2026-11-28; any change to θ is a separate decision.
+baseline; as a group they built 83 fewer.
+
+- **Three places carry the shortfall.** Portland, Eugene and Grants Pass built 158 against a baseline of 340; the
+  other 90 places built 621 against 523 (+19%).
+- **The baseline is noisy for large places.** B is the 3-year pre-reform mean moved by the place's own growth in
+  1-unit and 5+ unit permits, with a floor of 0.5 buildings per 3 years. It can sit high where the pre-reform
+  years were a local peak, or where growth carries the 2021–22 boom into the 2023–25 rate shock. Small places'
+  rises are measured against the floor. Under the model's own φ, the group total's predictive spread is several
+  hundred buildings, so −83 against about +470 is not a sharp contradiction. The counts neither confirm nor
+  rule out an effect.
+- **The forecast stays at the ages the fit saw.** The forecast's ramp share averages 0.159 (ages 0.5–4.5 years),
+  against the fit's mean age of 2.2, so the headline does not stretch θ past the stage of the reform it was
+  fitted on.
+
+The rate rests on the places that built more and on the effect still building up, which is why its range spans
+about 140-fold and why missing middle is the least certain of the three results. The missing-middle model's
+owner reviewed this tally on 2026-11-28; θ and the headline are unchanged pending Ben's decision.
 
 **How accurate it is** (`reports/mm-d092/accuracy/`). These checks were scored at the 2026-11-15 values (θ 1.04
 per 1,000, half-way 4.0 years, φ 13.63) and have not been rerun since the refit.
