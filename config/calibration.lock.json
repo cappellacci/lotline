@@ -308,6 +308,15 @@
     "adu:adu_new_rule_share": 1.0
    }
   },
+  "rate_tally": {
+   "decision": "explainer (2026-11-28)",
+   "how": "code",
+   "status": "current",
+   "script": "src/lotline/calibrate/rate_tally.py",
+   "values": {
+    "rate_tally.csv": "7ef071ab3a01c11557d954d88a06ddf4f4411d368c031a697053dc2bcf1265e2"
+   }
+  },
   "mm_fast_ramp": {
    "decision": "D-100",
    "how": "hand",

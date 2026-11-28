@@ -107,6 +107,18 @@ On 2026-11-27 we found that the scenario forecast drew the yearly multiplier wit
 treats φ itself as that variance. The forecast now matches the fit. This changed no fitted value, and it lowered
 the missing-middle P50s by 1–8% (analysis plan deviation of 2026-11-27).
 
+## The rate tallies
+
+`rate_tally` fits nothing. It adds up the ADU and missing-middle fit sets (after `adu_joint` and `mm_c4`) into
+`config/params/rate_tally.csv`: the raw count of new homes per eligible lot, then each adjustment the model makes,
+ending at the fitted rate. The tables in `docs/model_and_assumptions.md` ("Where the anchor comes from, in
+counts" and "Where the mature rate comes from, in counts") and on the app's model cards quote it, and
+`tests/app/test_rate_tally_text.py` fails if they drift apart. Rerun it after either fit changes:
+
+```bash
+uv run lotline calibrate --run --step rate_tally --write
+```
+
 ## The three older ADU fits
 
 `adu_state_effect`, `adu_drift` and `adu_ramp_share` were fitted on older model forms. Each now has a runner

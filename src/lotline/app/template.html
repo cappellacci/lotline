@@ -242,6 +242,9 @@ details.fold > summary { cursor: pointer; font-weight: 600; }
 .model-card .one { font-size: 17px; line-height: 26px; max-width: 70ch; margin: 0; }
 .model-card .status { margin: var(--space-1) 0 var(--space-2); }
 @media (max-width: 640px) { .model-card { padding: var(--space-3); } }
+.model-card details[id] { scroll-margin-top: 96px; }  /* a jump link lands below the sticky section bar */
+.model-card td.num { white-space: nowrap; }
+.model-card details[id] td:first-child { min-width: 15em; }  /* the step text stays readable; the table scrolls */
 .why-line { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 600; color: var(--survey); }
 .why-line a { color: inherit; text-decoration: underline; }
 .need-lead { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 600; color: var(--ink); margin: var(--space-2) 0 0; }
@@ -595,7 +598,7 @@ uv run lotline results --state XX --role transfer</code></pre>
         <h5>How it works</h5>
         <p class="formula">ADUs a year = lots where allowed × base chance × how much the local rule allows × big-city factor × place's own luck</p>
         <details class="more"><summary>How each part is measured</summary><ul class="body-small steps-list">
-          <li><b>Base chance:</b> about 2 lots in 10,000 a year get an ADU in a suburb whose rules match the reform (0.22 per 1,000 lots; 0.17 to 0.30).</li>
+          <li><b>Base chance:</b> about 2 lots in 10,000 a year get an ADU in a suburb whose rules match the reform (2.2 per 10,000 lots; 1.7 to 3.0). <a href="#trust" data-jump="adu-rate-counts" data-model="adu">Where it comes from, in counts</a></li>
           <li><b>Local rules:</b> a rule whose only extra condition is that the owner lives there gets the full chance. A rule with other limits (a parking space, a smaller size cap, a permit hearing) reaches about 70% of it. That share is uncertain, so each run draws it, from 40% to 100%.</li>
           <li><b>Big cities and suburbs.</b> Each place gets one of three labels, from national census data only:
             <ul>
@@ -608,6 +611,17 @@ uv run lotline results --state XX --role transfer</code></pre>
           <li><b>Prices and borrowing.</b> The chance rises where an ADU's rent covers what it costs to build, and with homeowners' equity; it falls as mortgage rates rise, because most ADUs are built by owners who borrow against their house. The sizes of these effects are judgment calls with wide ranges.</li>
           <li><b>Places that count their own ADUs</b> keep their own recent pace as the no-reform rate. The reform adds the gap between what today's rule allows and what the reform allows. A place that allows no ADUs today gets the full rate for its type.</li>
         </ul></details>
+        <details class="more" id="adu-rate-counts"><summary>Where the base chance comes from, in counts</summary>
+          <p class="body-small">Every number is ADUs a year per 10,000 lots where an ADU is allowed, over the 70 places and 498 place-years the model was fitted on. Each step keeps the same 7,046 ADU permits and changes only what they are divided by.</p>
+          <div class="scroll"><table class="body-small"><thead><tr><th>Step</th><th class="num">Lot-years</th><th class="num">Per 10,000 a year</th></tr></thead><tbody>
+            <tr><td><b>1. Count.</b> ADU permits on every lot-year where an ADU was allowed.</td><td class="num">13.9 million</td><td class="num">5.1</td></tr>
+            <tr><td><b>2. Market.</b> Weigh each lot-year by how well an ADU pays there, against a typical suburb's rent, home value and mortgage rate. These places' markets pay a little less, so their lots count for less.</td><td class="num">9.9 million</td><td class="num">7.1</td></tr>
+            <tr><td><b>3. Local rules.</b> Count a rule with limits (a parking space, a size cap, a hearing) as 70% of a full rule.</td><td class="num">7.3 million</td><td class="num">9.6</td></tr>
+            <tr><td><b>4. Big cities.</b> Most of these permits are in core cities, which build about 6 times as many as suburbs. Take that out to get a suburb's rate.</td><td class="num">36.9 million</td><td class="num">1.9</td></tr>
+            <tr><td><b>5. The fit.</b> Each place also gets its own multiplier, so a few big places don't set the rate alone. This is the base chance the model uses.</td><td class="num"></td><td class="num">2.2 (1.7 to 3.0)</td></tr>
+          </tbody></table></div>
+          <p class="body-small">Over five years, 2.2 a year is about 11 ADUs per 10,000 lots, before a place's own market, rules and type move it. Permits are scaled up where a city's records are known to miss some ADUs. Source: config/params/rate_tally.csv, recomputed by <code>lotline calibrate --run --step rate_tally</code>.</p>
+        </details>
         <details class="more"><summary>What it learned from</summary><ul class="body-small steps-list">
           <li><b>Counted ADUs:</b> city permit files that mark ADUs, in places across Minnesota, North Carolina, Texas, Oregon and Ohio.</li>
           <li><b>Checked local rules:</b> for 70 places we went back through their ordinances year by year and recorded their ADU rules from 2016 to 2025, then checked those records against the original sources. The fit uses 498 place-years.</li>
@@ -631,16 +645,29 @@ uv run lotline results --state XX --role transfer</code></pre>
 
       <div class="model-card" id="model-mm" data-model-card="mm" hidden>
         <h5>What the model does</h5>
-        <p class="one">Every lot zoned for one house that the reform opens to 2–4 homes has a small chance each year of getting a small multi-unit building, on top of what the place already builds. That chance is higher where rents cover the cost of building, and it grows slowly: it reaches half its full size after about four years.</p>
+        <p class="one">Every lot zoned for one house that the reform opens to 2–4 homes has a small chance each year of getting a small multi-unit building, on top of what the place already builds. That chance is higher where rents cover the cost of building, and it grows slowly: it reaches half its full size after about four and a half years.</p>
         <h5>How it works</h5>
         <p class="formula">2–4 unit buildings a year = the place's usual pace + mature rate × eligible lots × how much the rule changed × whether building pays × how far in the reform is</p>
         <details class="more"><summary>How each part is measured</summary><ul class="body-small steps-list">
           <li><b>The usual pace</b> is the place's own 2–4 unit building in the 3 years before the reform, moved with its growth in other homes.</li>
-          <li><b>The mature rate:</b> about 1 new 2–4 unit building per 1,000 eligible lots a year once the reform is fully in effect where building just pays. Its range is very wide (0.13 to 19 per 1,000).</li>
-          <li><b>How far in the reform is:</b> the effect builds up over time, reaching half its full size after about 4 years (1 to 6), as in Oregon's places that the state law required to allow it. By the fifth year it is still growing.</li>
+          <li><b>The mature rate:</b> about 17 new 2–4 unit buildings per 10,000 eligible lots a year once the reform is fully in effect where building just pays. Its range is very wide (1.4 to 190 per 10,000). <a href="#trust" data-jump="mm-rate-counts" data-model="mm">Where it comes from, in counts</a></li>
+          <li><b>How far in the reform is:</b> the effect builds up over time, reaching half its full size after about 4.5 years (1 to 6), as in Oregon's places that the state law required to allow it. By the fifth year it is still growing.</li>
           <li><b>Lumpy years:</b> a third or more of these buildings come in projects of three or more, so a place's count swings with whether one large project lands in the window.</li>
           <li><b>What it counts:</b> Census permits for 2–4 unit buildings, the only size reported the same way everywhere. The reform allows up to 6, so this is a floor.</li>
         </ul></details>
+        <details class="more" id="mm-rate-counts"><summary>Where the mature rate comes from, in counts</summary>
+          <p class="body-small">Every number is new 2–4 unit buildings a year per 10,000 lots the reform opened, over the 93 places and 299 place-years the model was fitted on.</p>
+          <div class="scroll"><table class="body-small"><thead><tr><th>Step</th><th class="num">Buildings</th><th class="num">Lot-years</th><th class="num">Per 10,000 a year</th></tr></thead><tbody>
+            <tr><td><b>1. Built.</b> New 2–4 unit buildings after the reform.</td><td class="num">779</td><td class="num">4.85 million</td><td class="num">1.6</td></tr>
+            <tr><td><b>2. Usual pace.</b> What the same places would have built with no reform.</td><td class="num">862</td><td class="num">4.85 million</td><td class="num">1.8</td></tr>
+            <tr><td><b>3. Built minus usual pace.</b> As a group, these places built a little less than their usual pace.</td><td class="num">−83</td><td class="num">4.85 million</td><td class="num">−0.17</td></tr>
+            <tr><td><b>4. At full effect.</b> These years are on average 2 years after the reform, when the effect is about 8% of its full size, so each lot-year counts for less.</td><td class="num">−83</td><td class="num">283,000</td><td class="num">−2.9</td></tr>
+            <tr><td><b>5. Smaller places</b> (the 46 with the lowest usual pace, under about one building every two years) built more than usual.</td><td class="num">+51</td><td class="num">74,000</td><td class="num">+6.9</td></tr>
+            <tr><td><b>6. Larger places</b> (the other 47, among them Portland, Eugene and Grants Pass) built less than usual.</td><td class="num">−135</td><td class="num">209,000</td><td class="num">−6.4</td></tr>
+            <tr><td><b>7. The fit.</b> A big place's count swings from year to year with whether one large project lands, so the fit gives it less weight than its size. The smaller places' rises then set the rate.</td><td class="num"></td><td class="num"></td><td class="num">17 (1.4 to 190)</td></tr>
+          </tbody></table></div>
+          <p class="body-small"><b>Read plainly, the counts do not show the reform raising building in these places yet.</b> The fitted rate rests on the smaller places that built more, and on the effect still building up. At that rate, the fit's own places and years would have built about 470 more buildings than their usual pace; as a group they built 83 fewer. This is why the range is so wide and why missing middle is the least certain of the three results. Source: config/params/rate_tally.csv, recomputed by <code>lotline calibrate --run --step rate_tally</code>.</p>
+        </details>
         <details class="more"><summary>What it learned from</summary><ul class="body-small steps-list">
           <li>93 places in all five states (86 of them in Oregon, most under its 2019 law, HB 2001) whose coded rule raised the number of homes allowed, or how easily they are approved, between 2013 and 2025.</li>
           <li>Places that always allowed missing middle, to anchor the mature rate (widened, because such places may differ).</li>
@@ -1224,7 +1251,7 @@ function evidenceHtml(b, d, R) {
     <ol class="how">
       <li><div><b>Find the lots where an ADU would become legal</b><p>Every single-family lot in ${esc(name)} where the reform allows a backyard home, from county parcel records (or Census counts of houses where a county has none).</p>${fbar(legal && legal.p50, "var(--survey)")}</div><span class="v">${legal ? `${fmtN(legal.p50)} lots` : "–"}</span></li>
       <li><div><b>Keep the lots where building one pays off</b><p>For each place, what an ADU would rent for against what it costs to build and finance (national building costs, local rents and home values, mortgage rates). The range comes from uncertainty in costs and rents.</p>${fbar(pays && pays.p50, "var(--survey)", 0.6)}</div><span class="v">${pays ? `${rng(pays)} lots` : "–"}</span></li>
-      <li><div><b>Apply how often owners actually build</b><p>Measured from places in our own states that already allow ADUs: how many owners of lots like these built one. Not borrowed from other markets.</p></div><span class="v">${Number.isFinite(theta) ? `${(theta * 10000).toLocaleString("en-US", { maximumSignificantDigits: 2 })} per 10,000 lots over 5 years` : "–"}</span></li>
+      <li><div><b>Apply how often owners actually build</b><p>Measured from places in our own states that already allow ADUs: how many owners of lots like these built one. Not borrowed from other markets. In the 70 places we measured, owners built 7,046 ADUs on 13.9 million lot-years, about 5 in 10,000 a year; adjusted to a typical suburb's market and rules, that is about 2 a year. The number at right is the reform's added ADUs over 5 years here, after this state's own markets, rules and mix of cities and suburbs.</p><p class="body-small"><a href="#trust" data-page="trust" data-jump="adu-rate-counts" data-model="adu">How this rate is measured</a></p></div><span class="v">${Number.isFinite(theta) ? `${(theta * 10000).toLocaleString("en-US", { maximumSignificantDigits: 2 })} per 10,000 lots over 5 years` : "–"}</span></li>
       <li><div><b>Turn permits into homes</b><p>Not every permit is finished (${fmtPct(med("completion_factor"))} are), and some ADUs house a relative or are rented short-term rather than adding a home (${fmtPct(med("net_new_share"))} add one).</p>${fbar(r.homes_in_place.p50, scenColor("adu"), 0.6)}</div><span class="v">${fmtN(r.homes_in_place.p50)} homes</span></li>
       <li><div><b>Count only what the state gains</b><p>Take out homes that would have been built elsewhere in the state anyway (${fmtPct(med("displacement_share"))}). This is the "net new housing" in the headline.</p>${fbar(r.homes_net_statewide.p50, scenColor("adu"))}</div><span class="v">${rng(r.homes_net_statewide)} homes</span></li>
     </ol>
@@ -1263,7 +1290,7 @@ function mmHowHtml(b, R) {
     <ol class="how">
       <li><div><b>Find the lots where 2–4 homes would become legal</b><p>Every lot in ${esc(name)} now zoned for one house, from county parcel records (or Census counts of houses where a county has none), less what local rules already allow.</p>${fbar(legal && legal.p50, "var(--survey)")}</div><span class="v">${legal ? `${fmtN(legal.p50)} lots` : "–"}</span></li>
       <li><div><b>Keep the lots where building pays</b><p>For each place, what a small multi-unit building would rent or sell for against what the land and construction cost. The range comes from uncertainty in costs and rents.</p>${fbar(pays && pays.p50, "var(--survey)", 0.6)}</div><span class="v">${pays ? `${rng(pays)} lots` : "–"}</span></li>
-      <li><div><b>Apply how often builders actually build</b><p>Measured from 93 places in our states (most in Oregon) that began allowing 2–4 homes on these lots. The effect builds up over several years, so the fifth year is not yet full speed. The range is very wide, because the effect is not clearly detected yet.</p><p class="body-small muted">How fast builders respond is the biggest open question. If they took up a state law as fast as builders did in cities that adopted the reform on their own, the five-year total would be about 3.6 times higher. We use the slower pace measured in Oregon, where a state law required the change, because the Challenge reform is a state law.</p></div><span class="v">${per10k(med("theta"))} homes per 10,000 lots over 5 years</span></li>
+      <li><div><b>Apply how often builders actually build</b><p>Measured from 93 places in our states (most in Oregon) that began allowing 2–4 homes on these lots. The effect builds up over several years, so the fifth year is not yet full speed. The range is very wide, because the effect is not clearly detected yet: in their first years these places built 779 buildings against 862 at their usual pace, and the rate rests on the smaller places that built more. The number at right is this state's added homes over 5 years.</p><p class="body-small"><a href="#trust" data-page="trust" data-jump="mm-rate-counts" data-model="mm">How this rate is measured</a></p><p class="body-small muted">How fast builders respond is the biggest open question. If they took up a state law as fast as builders did in cities that adopted the reform on their own, the five-year total would be about 3.6 times higher. We use the slower pace measured in Oregon, where a state law required the change, because the Challenge reform is a state law.</p></div><span class="v">${per10k(med("theta"))} homes per 10,000 lots over 5 years</span></li>
       <li><div><b>Turn permits into homes</b><p>Not every permit is finished (${fmtPct(med("completion_factor"))} are), and a new building usually replaces the house on its lot, so only part of each permit is a gain (${fmtPct(med("net_new_share"))} after the houses torn down).</p>${fbar(r.homes_in_place.p50, col, 0.6)}</div><span class="v">${fmtN(r.homes_in_place.p50)} homes</span></li>
       <li><div><b>Count only what the state gains</b><p>Take out homes that would have been built elsewhere in the state anyway (${fmtPct(med("displacement_share"))}). This is the "net new housing" in the headline.</p>${fbar(r.homes_net_statewide.p50, col)}</div><span class="v">${rng(r.homes_net_statewide)} homes</span></li>
     </ol>
@@ -2525,6 +2552,13 @@ const JUMP = { to: null };
 document.addEventListener("click", (e) => {
   const a = e.target.closest && e.target.closest("a[data-jump]");
   if (a) JUMP.to = a.dataset.jump;
+  if (a && a.dataset.model) {  // a link into one model's card: show that card and open the folded part it names
+    const tab = document.querySelector(`.model-tabs button[data-model="${a.dataset.model}"]`);
+    if (tab) tab.click();
+    const d = $(a.dataset.jump);
+    if (d && d.tagName === "DETAILS") d.open = true;
+    if (location.hash.startsWith("#trust") && !a.dataset.page) { e.preventDefault(); d && d.scrollIntoView({ block: "start" }); }
+  }
 });
 window.addEventListener("hashchange", () => {
   const r = route();

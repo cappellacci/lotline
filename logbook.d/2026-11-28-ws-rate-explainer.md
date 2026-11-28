@@ -1,0 +1,15 @@
+### LB-NNN · 2026-11-28 · Transparency: where the uptake rates come from, in counts
+- **Question:** how do we get from plain counts to the "per 10,000 lots" rates the ADU and missing-middle models use, in a form a judge or policymaker can check?
+- **What I did:**
+  - Added calibration step `rate_tally` (`src/lotline/calibrate/rate_tally.py`, `config/params/rate_tally.csv`). It fits nothing: over each model's own fit set it tallies the raw count per eligible lot, then each adjustment the model makes, ending at the fitted rate.
+  - Added the two tables to `docs/model_and_assumptions.md` and `docs/calibration.md`, and to the app's ADU and missing-middle model cards. The results page's "Apply how often owners/builders actually build" step now gives the raw count in one line and links to the card, which opens with the table unfolded.
+  - Updated the missing-middle card's stale mature rate and half-way point (1 per 1,000 and 4 years, from before the 2026-11-26 refit; now 17 per 10,000 and 4.5 years).
+- **Outputs:** the files above; `src/lotline/app/template.html`; tests `tests/calibrate/test_rate_tally.py` (hand-worked, synthetic) and `tests/app/test_rate_tally_text.py` (the app and docs quote the table).
+- **Findings:**
+  - ADU, per 10,000 eligible lots a year over 70 places and 498 place-years: 7,046 permits on 13.9 million lot-years gives 5.1. Weighting by market gives 7.1, by local rules 9.6, and taking out the core-city boost 1.9. The fit's place multipliers give 2.2.
+  - Missing middle, over 93 places and 299 place-years: 779 buildings were built against a no-reform baseline of 862. The 46 small-baseline places built +51 over baseline; the 47 larger ones (Portland, Eugene, Grants Pass among them) −135.
+  - The fitted rate of 16.6 per 10,000 a year at full effect rests on the small places and the slow ramp (these years are 7.6% of full effect). At that rate the fit's own years would show about 470 extra buildings.
+  - The finding was sent to the "Missing Middle Analysis refresh" session, which owns that model.
+- **Decisions:** none. Ben asked to write both explainers and flag the missing-middle finding ("Write both, flag MM", 2026-11-28).
+- **AI:** Claude Code wrote the step, tests, docs and app text. Checked with the tests, ruff, `lotline calibrate --check`, `params_table.py --check` and `compliance_check.py`, and in the built app (desktop and phone width) on the published results of release `app-2026-11-27`.
+- **Open / next:** the missing-middle model owner's answer on whether θ or the headline should change. The model page is already wider than a phone screen before this change (scroll width 434 at 396), which is not fixed here.

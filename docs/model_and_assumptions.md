@@ -422,6 +422,24 @@ building there. Parameters are in `config/params/hazard.yaml`; the fit is descri
 | Rates | 30-year mortgage rate relative to the 2015–19 mean (3.99%), beyond the construction loan already in the pro forma. | β_rate 0.07 per point (0–0.15), judgment |
 | ramp(t) | Share of the mature hazard reached t years after a rule took effect. Our own counts were flat or falling after reforms, not rising, and every fit that could choose dropped the ramp (D-048). | 1 in every year |
 
+**Where the anchor comes from, in counts.** A likelihood fit can't be redone by hand, but its inputs can be
+added up. `config/params/rate_tally.csv` (calibration step `rate_tally`, `lotline/calibrate/rate_tally.py`) tallies
+the fit's own 70 places and 498 place-years. Every step keeps the same 7,046 ADU permits (scaled up where a city's
+records are known to miss some, D-078) and changes only the lot-years they are divided by. Rates are ADUs per
+10,000 eligible lots a year.
+
+| Step | What changes | Lot-years | Per 10,000 a year |
+|---|---|---|---|
+| 1. Count | ADU permits on every eligible lot-year | 13.9 million | 5.1 |
+| 2. Market | Each lot-year weighted by F(PCR) × equity × rates against the reference suburb; the fit's places pay a little less than the reference, so their lots count for less | 9.9 million | 7.1 |
+| 3. Local rules | Also weighted by the rule's share (a rule with limits counts as m_x = 0.7 of a full rule; 0 in a year with no ADU rule) | 7.3 million | 9.6 |
+| 4. Place type | Also weighted by the core-city multiplier (× 5.7). Most of the permits are in core cities, so a suburb's rate is much lower | 36.9 million | 1.9 |
+| 5. Fitted anchor h_ref | The fit also gives each place its own multiplier u (gamma, variance α), so a few big places don't set the rate alone | | 2.2 (1.7–3.0) |
+
+Over five years, 2.2 a year is about 11 ADUs per 10,000 eligible lots, before a place's own market, rules and
+type move it. The app shows the same table on the ADU model card and links to it from the results page; a test
+(`tests/app/test_rate_tally_text.py`) fails if the table and the text drift apart.
+
 The reference values (rent $1,573 and home value $519,222 in 2025 dollars, Portland's ACS 2015–19; the 2015–19
 mortgage rate) are recomputed by `scripts/dev/adu_reference.py`. The **calibration range** is where the fit's
 places sit (D-060): rent $1,204–1,822 and home value $218,001–589,593, the eligible-parcel-weighted 5th to 95th
@@ -541,6 +559,29 @@ missing middle (their level, widened for selection). φ was fitted separately on
 places that no fit or test uses. D-092's pre-registered rule chose C4 over the plain model (θ 1.68 per 1,000):
 it beats it by 5 paired standard errors held out and passes the same tests. The forecast draws each place-year's
 multiplier g with the same variance φ that the fit uses (corrected 2026-11-27).
+
+**Where the mature rate comes from, in counts.** The same tally (`config/params/rate_tally.csv`) over C4's 93
+fit places and 299 place-years, in new 2–4 unit buildings per 10,000 eligible lots a year:
+
+| Step | What it is | Buildings | Lot-years | Per 10,000 a year |
+|---|---|---|---|---|
+| 1. Built | New 2–4 unit buildings after the reform | 779 | 4.85 million | 1.6 |
+| 2. Baseline | The no-reform baseline B on the same places and years | 862 | 4.85 million | 1.8 |
+| 3. Built − baseline | As a group, these places built a little less than baseline | −83 | 4.85 million | −0.17 |
+| 4. At full effect | Divided instead by Σ E × dose × F/F(1) × ramp(t): the years are on average 2.2 years after adoption, so they count as 7.6% of full effect | −83 | 283,000 | −2.9 |
+| 5. Small-baseline places | The 46 places below the median place's baseline | +51 | 74,000 | +6.9 |
+| 6. Large-baseline places | The other 47, among them Portland (94 against 156), Eugene (19 against 77) and Grants Pass (45 against 107) | −135 | 209,000 | −6.4 |
+| 7. Fitted θ | The likelihood fit | | | 16.6 (1.4–190) |
+
+**Why the fit lands above the counts.** A year's count has variance mean + φ × mean² with φ = 13, so a place
+with a large baseline tells the fit little: its years swing with whether one large project lands. The small
+places' rises (step 5) then carry the fit, and dividing a rise by the small full-effect exposure gives a large
+mature rate. The prior from always-allowed places is not what sets it (log SD 4.35; with no prior θ is
+0.00168). At the fitted θ, the fit's own places and years would have built θ × 283,000 ≈ 470 more buildings than
+baseline; as a group they built 83 fewer. **Read plainly, the counts do not show the reform raising building in
+these places yet.** The rate rests on the small places and on the effect still building up, which is why its
+range spans about 140-fold and why missing middle is the least certain of the three results. The finding was
+sent to the missing-middle model's owner on 2026-11-28; any change to θ is a separate decision.
 
 **How accurate it is** (`reports/mm-d092/accuracy/`). These checks were scored at the 2026-11-15 values (θ 1.04
 per 1,000, half-way 4.0 years, φ 13.63) and have not been rerun since the refit.
