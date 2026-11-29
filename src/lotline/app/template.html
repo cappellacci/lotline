@@ -612,7 +612,7 @@ uv run lotline results --state XX --role transfer</code></pre>
           <li><b>Places that count their own ADUs</b> keep their own recent pace as the no-reform rate. The reform adds the gap between what today's rule allows and what the reform allows. A place that allows no ADUs today gets the full rate for its type.</li>
         </ul></details>
         <details class="more" id="adu-rate-counts"><summary>How we calculate ADU building rates</summary>
-          <p class="body-small">Every number is ADUs a year per 10,000 lots where an ADU is allowed, over the 70 places and 498 place-years the model was fitted on. Each step keeps the same 7,046 ADU permits and changes only what they are divided by.</p>
+          <p class="body-small">To calculate how often ADUs are built, we counted how many ADUs per year are built for every 10,000 lots in 70 places and 498 place-years. We come up with our multiplier by keeping the measured number and modifying it with other factors.</p>
           <div class="scroll"><table class="body-small"><thead><tr><th>Step</th><th class="num">Lot-years</th><th class="num">Per 10,000 a year</th></tr></thead><tbody>
             <tr><td><b>1. Count.</b> ADU permits on every lot-year where an ADU was allowed.</td><td class="num">13.9 million</td><td class="num">5.1</td></tr>
             <tr><td><b>2. Market.</b> Weigh each lot-year by how well an ADU pays there, against a typical suburb's rent, home value and mortgage rate. These places' markets pay a little less, so their lots count for less.</td><td class="num">9.9 million</td><td class="num">7.1</td></tr>
