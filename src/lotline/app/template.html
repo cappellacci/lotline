@@ -54,6 +54,7 @@ nav.sections a.add-state[aria-current="page"] { background: var(--survey); color
 .home-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; padding: var(--space-7); margin: 0; }
 .home-text h1 { margin: 0 0 var(--space-4); color: var(--ink); }
 .home-text p { color: var(--ink-muted); margin: 0 0 var(--space-5); }
+.home-text p.home-sub { color: var(--ink); margin: 0 0 var(--space-3); text-wrap: balance; }
 .home-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 .btn { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-4); border: var(--stroke-hair) solid var(--survey); border-radius: var(--radius-sm); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; background: var(--app-card); color: var(--survey); }
 .btn:hover { background: var(--paper-sunken); }
@@ -380,7 +381,9 @@ table.checks td:last-child { min-width: 260px; }
     <div class="card home-card">
       <div class="home-text">
         <h1 class="display">Lotline</h1>
-        <p class="body">Lotline is a tool to help understand how much new housing specific state reforms would add. It learns from places in the country where these reforms have passed, takes each state's housing market and local factors into account, and estimates what a reform would add over five years, as a range.</p>
+        <p class="h3 home-sub">If a state passes a housing reform, how many more homes get built?</p>
+        <p class="body">Lotline allows policy makers and housing researchers to see an estimated range of new housing created over five years when a state-wide housing reform is introduced.</p>
+        <p class="body">Lotline models legalizing ADUs, Missing Middle housing on single family lots and Fee Reduction policy scenarios. The model is designed to cover every state and can improve its accuracy based on how much data is available.</p>
         <div class="home-actions">
           <button type="button" class="btn primary" id="pick-state">Pick a state <span aria-hidden="true">→</span></button>
           <a class="btn" href="#add">Add a state</a>

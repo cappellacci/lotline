@@ -490,7 +490,7 @@ def test_the_app_opens_on_a_card_with_buttons_and_the_map(tmp_path):
     home = re.search(opening, html, re.S).group(0)
     text, rest = home.split('<div class="home-map"', 1)
     # left column: the name, what it measures, then "Pick a state ->" and "Add a state"
-    assert '<h1 class="display">Lotline</h1>' in text and "Lotline is a tool to help understand" in text
+    assert '<h1 class="display">Lotline</h1>' in text and "If a state passes a housing reform, how many more homes get built?" in text
     assert text.index('id="pick-state"') < text.index('<a class="btn" href="#add">Add a state</a>')
     assert 'Pick a state <span aria-hidden="true">→</span>' in text
     # right column: the map selector
