@@ -5,7 +5,7 @@
 Lotline allows policy makers and housing researchers to see an estimated range of new housing created over five
 years when a state-wide housing reform is introduced.
 
-Lotline models legalizing ADUs, Missing Middle housing on single family lots and Fee Reduction policy scenarios.
+Lotline models legalizing ADUs and Missing Middle housing on single family lots and Fee Reduction policy scenarios.
 The model is designed to cover every state and can improve its accuracy based on how much data is available.
 
 **Try it: [cappellacci.github.io/lotline](https://cappellacci.github.io/lotline/)** (no install; results for Minnesota,
