@@ -269,6 +269,19 @@ STEPS: tuple[Step, ...] = (
         runner="lotline.calibrate.mm_steps:mm_c4",
     ),
     Step(
+        "rate_tally",
+        "explainer (2026-11-28)",
+        {},
+        "src/lotline/calibrate/rate_tally.py",
+        "code",
+        reads=("permits", "bps", "parcels", "reforms", "acs_housing"),
+        after=("adu_joint", "mm_c4"),
+        tables=("rate_tally.csv",),
+        notes="Counts only, no fit: how the ADU anchor and the missing-middle mature rate follow from the "
+        "fit places' permits and eligible lots. Read by the docs and the app, never by the model.",
+        runner="lotline.calibrate.rate_tally:run",
+    ),
+    Step(
         "mm_fast_ramp",
         "D-100",
         {"mm_hazard": ("mm_ramp_half_years_fast",)},

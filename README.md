@@ -1,7 +1,12 @@
 # Lotline
 
-Lotline is an open-source simulator of how state housing reforms change homebuilding over five years, compared
-with a baseline where nothing changes. It covers three reforms: missing middle, ADUs and development fee cuts.
+**If a state passes a housing reform, how many more homes get built?**
+
+Lotline allows policy makers and housing researchers to see an estimated range of new housing created over five
+years when a state-wide housing reform is introduced.
+
+Lotline models legalizing ADUs and Missing Middle housing on single family lots and Fee Reduction policy scenarios.
+The model is designed to cover every state and can improve its accuracy based on how much data is available.
 
 **Try it: [cappellacci.github.io/lotline](https://cappellacci.github.io/lotline/)** (no install; results for Minnesota,
 North Carolina, Ohio, Oregon, Texas and Wisconsin).

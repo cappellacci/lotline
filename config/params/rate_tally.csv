@@ -1,0 +1,13 @@
+model,step,label,places,place_years,built,baseline,lot_years,per_10k_year
+adu,1,ADU permits per eligible lot,70,498,7046.0,,13910000.0,5.067
+adu,2,"at the reference suburb's rent, home value and mortgage rate",70,498,7046.0,,9923000.0,7.101
+adu,3,counting a local rule with limits as part of a full rule,70,498,7046.0,,7326000.0,9.617
+adu,4,taking out the core-city boost (a suburb's rate),70,498,7046.0,,36860000.0,1.912
+adu,5,fitted rate (each place also gets its own multiplier),70,498,,,,2.24
+missing_middle,1,new 2-4 unit buildings per eligible lot,93,299,779.0,,4854000.0,1.605
+missing_middle,2,no-reform baseline on the same lots and years,93,299,,862.3,4854000.0,1.776
+missing_middle,3,built minus baseline,93,299,779.0,862.3,4854000.0,-0.1716
+missing_middle,4,"built minus baseline, per full-effect lot-year",93,299,779.0,862.3,283400.0,-2.94
+missing_middle,5,places with a small baseline,46,104,75.0,23.73,74010.0,6.927
+missing_middle,6,places with a large baseline,47,195,704.0,838.6,209400.0,-6.427
+missing_middle,7,fitted rate at full effect,93,299,,469.6,283400.0,16.57

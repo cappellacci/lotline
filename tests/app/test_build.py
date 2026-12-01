@@ -318,7 +318,8 @@ def test_missing_middle_and_fees_have_their_own_evidence_cards(tmp_path):
     for part in (mm, fee):
         assert "How we get these numbers" in part and part.count("<li><div><b>") == 5
     assert "Find the lots where 2–4 homes would become legal" in mm
-    assert "Start from the homes built anyway" in fee and "What cutting fees in half would add" in fee
+    assert "Start from the homes built anyway" in fee
+    assert "What reducing building fees by 50% would add" in fee
     assert '(r) => r.size_class === "all"' in fee  # the share is of all homes expected, as the hand-off says
 
 
@@ -490,7 +491,8 @@ def test_the_app_opens_on_a_card_with_buttons_and_the_map(tmp_path):
     home = re.search(opening, html, re.S).group(0)
     text, rest = home.split('<div class="home-map"', 1)
     # left column: the name, what it measures, then "Pick a state ->" and "Add a state"
-    assert '<h1 class="display">Lotline</h1>' in text and "Lotline is a tool to help understand" in text
+    assert '<h1 class="display">Lotline</h1>' in text
+    assert "If a state passes a housing reform, how many more homes get built?" in text
     assert text.index('id="pick-state"') < text.index('<a class="btn" href="#add">Add a state</a>')
     assert 'Pick a state <span aria-hidden="true">→</span>' in text
     # right column: the map selector
