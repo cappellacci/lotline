@@ -430,7 +430,7 @@ table.checks td:last-child { min-width: 260px; }
   </section>
   <section class="part" id="page-add" data-section="add" hidden>
     <h2 class="h1">Add a state</h2>
-    <p class="lead">Lotline runs for any U.S. state. National data already covers every state, so a new state can have first results in an afternoon, and each local source you add narrows its ranges. This guide takes you from a fresh copy of Lotline to your state on the map.</p>
+    <p class="lead">Lotline can run on any U.S. state. National data already covers every state, so you can add a new state and have first results in an afternoon. Each local source you add improves accuracy. This guide takes you from a fresh copy of Lotline to your state on the map.</p>
 
     <div class="card add-need">
       <h3 class="h3" style="margin:0 0 var(--space-2)">What you need</h3>
@@ -488,7 +488,7 @@ uv run lotline app</code></pre>
       <p class="body-small">The first command runs the ADU, missing-middle and fee models 1,000 times each and writes <span class="code">reports/results/xx/bundle.json</span>. The second rebuilds this app: open <span class="code">reports/app/index.html</span> and your state is on the map, labelled "National data only". Steps 3 and 4 also run as one command, <span class="code">uv run lotline run --state XX</span>.</p>
     </div></div>
     <div class="step"><p class="step-n" aria-hidden="true">5</p><div class="step-body"><h3 class="h3">Code local rules and fees <span class="step-time">level 1</span></h3>
-      <p class="why-line" style="margin:var(--space-2) 0 var(--space-2)">The model needs to know what each city allows today, or it can't tell what a state reform would add; this is the step that makes ADU results trustworthy.</p>
+      <p class="why-line" style="margin:var(--space-2) 0 var(--space-2)">The model needs to know what each of the top 20 places in the state allows for ADUs and Missing Middle. The more detailed the data, the more accurate the prediction.</p>
       <div class="add-ways">
         <div class="card"><p class="part-k">With the rule agents</p>
           <p class="body-small">Open Claude Code in the Lotline folder and type one command per kind of rule. Start with the largest 10 places:</p>
@@ -693,7 +693,6 @@ uv run lotline results --state XX --role transfer</code></pre>
           <li><b>How big the effect is.</b> The counts are consistent with an effect but cannot pin it down, so the mature rate's range spans about 150-fold.</li>
           <li><b>5–6 unit buildings,</b> which Census permits lump with larger ones.</li>
           <li><b>Height and floor-area limits,</b> which can stop a fourplex the zoning allows.</li>
-          <li><b>How fast builders respond.</b> Places that chose the reform themselves, like St. Paul, reached half speed in about half a year. At that pace the five-year homes would be about 3.6 times higher. The model uses the slower pace measured in Oregon, where a state law required the change, because the Challenge reform is a state law.</li>
         </ul>
         <details class="more"><summary>Sources</summary><p class="source">Sources: docs/analysis_plan.md D-092 (challenger C4) and docs/model_and_assumptions.md; config/params/mm_hazard.yaml.</p></details>
       </div>
@@ -714,15 +713,16 @@ uv run lotline results --state XX --role transfer</code></pre>
           <li><b>How strongly building responds</b> comes from published studies, not our own places: most studies of fees find no clear effect on how much is built, and the high end comes from metro-wide supply studies.</li>
         </ul></details>
         <h5>How we tested it</h5>
-        <p class="status"><span class="verdict not_run"><span class="glyph" aria-hidden="true"></span>Not yet run</span></p>
-        <p class="body-small">The fee model is built and checked against hand-worked examples, but it has not been tested against what happened after a real fee change. Its results are on the Results page as a range, like the others.</p>
+        <p class="status"><span class="verdict partial"><span class="glyph" aria-hidden="true"></span>Partial</span></p>
+        <p class="body-small"><b>Passed: the range check.</b> In every state, the five-year response to both fee cuts sits inside the range published studies find (0 to +12% for houses, 0 to +18% for 2–4 unit buildings): all 20 state-and-cut midpoints, and 94–100% of model runs.</p>
+        <p class="body-small"><b>Not yet run: a real fee change.</b> The model has not been tested against what happened after a real fee change. The planned test uses North Carolina towns that lost water and sewer impact fees after a 2016 court ruling and got them back in 2017. Its results are on the Results page as a range, like the others.</p>
         <h5>What it can't tell you</h5>
         <ul class="body-small steps-list">
           <li><b>How a city replaces the money.</b> Fees often pay for roads, pipes and parks; what happens to those is not modelled.</li>
           <li><b>Its own accuracy.</b> Unlike the other two models, its key number is borrowed, not measured here.</li>
           <li><b>Oregon:</b> only 4 cities are coded (Bend, Eugene, Portland and Salem), with fees far above the other states' ($17,500 to $42,800 a home, mostly system development charges). Four is too few for an Oregon median, so its other places take the median of every coded place (about $7,100), which likely understates what they charge.</li>
         </ul>
-        <details class="more"><summary>Sources</summary><p class="source">Sources: docs/analysis_plan.md D-010, D-065, D-073, D-076, D-077; config/params/fees.yaml.</p></details>
+        <details class="more"><summary>Sources</summary><p class="source">Sources: docs/analysis_plan.md D-010, D-065, D-073, D-076, D-077 and the V6b results note (2026-11-23); reports/v6b/; config/params/fees.yaml.</p></details>
       </div>
 
       <h4 class="h3">4c. How we get a range: runs and probabilities</h4>
@@ -1079,9 +1079,9 @@ function flagHtml(m, named) {
 // no-change forecast of homes in 2-4 unit buildings. Permits against permits, one linear scale.
 const RECORD = {
   adu: { measure: "adu_permits", what: "ADU permits", axis: "ADU permits a year", base: null, reform: "the ADU reform",
-    pace: "The forecast is a range for each year." },
+    pace: "" },
   missing_middle: { measure: "homes_2_4", what: "homes permitted in 2–4 unit buildings", axis: "Homes permitted a year", base: "2_4", reform: "the missing-middle reform",
-    pace: "The forecast is a range for each year; the reform's homes build up over the first years." },
+    pace: "The reform's homes build up over the first years." },
 };
 // A y-axis title, turned on its side along the chart's left edge (US-05: every yearly chart names its unit).
 const yTitle = (words, top, bottom) => `<text transform="translate(11 ${(top + bottom) / 2}) rotate(-90)" text-anchor="middle">${esc(words)}</text>`;
@@ -1168,8 +1168,8 @@ function recordHtml(b, d, compact = false) {
     ${baseKey}${rangeKey}
     <span><span style="display:inline-block;width:12px;height:10px;background:${color};opacity:.4;margin-right:6px"></span>Added by the reform${base.length ? ", on top" : ""} (likely range, line at the midpoint)</span></div>`;
   return `${title}
-    <p class="body-small" style="margin:var(--space-1) 0 0">${esc(name)}'s ${esc(spec.what)} each year${a ? ` from ${a.year} to ${obs[obs.length - 1].year}` : ""}, next to what ${esc(spec.reform)} would add each year from ${fut.length ? fut[0].year : "the window's start"}. ${esc(spec.pace)}</p>
-    ${legend}${svg}
+    <p class="body-small" style="margin:var(--space-1) 0 0">We measured and estimated ${esc(name)}'s ${esc(spec.what)} each year${a ? ` from ${a.year} to ${obs[obs.length - 1].year}` : ""}, and then apply our model's forecast from ${fut.length ? fut[0].year : "the window's start"} onward.${spec.pace ? ` ${esc(spec.pace)}` : ""}</p>
+    ${svg}${legend}
     ${more(`<p class="source">Bars: ${d === "adu" ? "ADU permits in local permit records." : "Census Building Permits Survey, every city and town, as reported."}${cover} Places and years held back for blind tests are left out. ${gap !== null ? `The dashed line marks ${gap}: the data stop in ${gap - 1} and the forecast starts in ${gap + 1}, so ${gap} is not shown. ` : ""}Forecasts: at the model's central assumptions; hover a year for its ranges. ${hasSplit ? "The grey forecast bars cover every place in the state, not only the places counted in the bars before them. Each is split into the places whose forecast starts from their own ADU permit counts and the places the model estimates from their market and rules, in proportion to each group's average over the model runs (averages add up; midpoints do not). The thin line beside each bar is the likely range with no change. " : ""}The sliders above do not move this chart.</p>`, "Graph details")}`;
 }
 
@@ -1241,7 +1241,7 @@ function evidenceHtml(b, d, R) {
     ${more(`<p class="body-small muted">Through ${esc(String(b.meta.origin_year))} the bars are ADU permits actually counted, in the places whose records mark them; the model does not estimate past years for places without counts. From ${esc(((AGG.windowLabel(b) || "").match(/^\d{4}/) || ["the forecast window"])[0])}, ${(b.adu_baseline || []).length ? "each year stacks the ADUs expected statewide with no reform (grey) and what the reform adds on top (blue band)" : "the no-reform forecast is not in this state's results yet"}.</p>`, "How to read this chart")}</section>`;
   // 3. place types (D-088): built anyway and added by the reform, ADUs a year; read from the bundle when exported
   const s3 = `<section><h3 class="h3">Where ADUs would go</h3>
-    <p class="body-small">We divided every place in the state into one of three types using Census metro and micro areas, so that the model works in any state. This helps us show where the most growth would occur.</p>
+    <p class="body-small">We divided every part of ${esc(name)} into one of three types using Census metro and micro areas. This standardizes regions in the state so that the model shows us where the most growth would occur.</p>
     ${more(`<div class="zones">
       <div><h4>Core cities</h4><p>The largest place in a metro area, or any place at least a third its size.</p></div>
       <div><h4>Suburbs</h4><p>Every other place in a metro area.</p></div>
@@ -1293,7 +1293,7 @@ function mmHowHtml(b, R) {
     <ol class="how">
       <li><div><b>Find the lots where 2–4 homes would become legal</b><p>Every lot in ${esc(name)} now zoned for one house, from county parcel records (or Census counts of houses where a county has none), less what local rules already allow.</p>${fbar(legal && legal.p50, "var(--survey)")}</div><span class="v">${legal ? `${fmtN(legal.p50)} lots` : "–"}</span></li>
       <li><div><b>Keep the lots where building pays</b><p>For each place, what a small multi-unit building would rent or sell for against what the land and construction cost. The range comes from uncertainty in costs and rents.</p>${fbar(pays && pays.p50, "var(--survey)", 0.6)}</div><span class="v">${pays ? `${rng(pays)} lots` : "–"}</span></li>
-      <li><div><b>Apply how often builders actually build</b><p>Measured from 93 places in our states (most in Oregon) that began allowing 2–4 homes on these lots. The effect builds up over several years, so the fifth year is not yet full speed. The range is very wide, because the effect is not clearly detected yet: in their first years these places built 779 buildings against 862 at their usual pace (three large cities built less, the other 90 places 19% more), so the rate rests on the places that built more. The number at right is this state's added homes over 5 years.</p><p class="body-small"><a href="#trust" data-page="trust" data-jump="mm-rate-counts" data-model="mm">How this rate is measured</a></p><p class="body-small muted">How fast builders respond is the biggest open question. If they took up a state law as fast as builders did in cities that adopted the reform on their own, the five-year total would be about 3.6 times higher. We use the slower pace measured in Oregon, where a state law required the change, because the Challenge reform is a state law.</p></div><span class="v">${per10k(med("theta"))} homes per 10,000 lots over 5 years</span></li>
+      <li><div><b>Apply how often builders actually build</b><p>Measured from 93 places in our states (most in Oregon) that began allowing 2–4 homes on these lots. The effect builds up over several years, so the fifth year is not yet full speed. The range is very wide, because the effect is not clearly detected yet: in their first years these places built 779 buildings against 862 at their usual pace (three large cities built less, the other 90 places 19% more), so the rate rests on the places that built more. The number at right is this state's added homes over 5 years.</p><p class="body-small"><a href="#trust" data-page="trust" data-jump="mm-rate-counts" data-model="mm">How this rate is measured</a></p></div><span class="v">${per10k(med("theta"))} homes per 10,000 lots over 5 years</span></li>
       <li><div><b>Turn permits into homes</b><p>Not every permit is finished (${fmtPct(med("completion_factor"))} are), and a new building usually replaces the house on its lot, so only part of each permit is a gain (${fmtPct(med("net_new_share"))} after the houses torn down).</p>${fbar(r.homes_in_place.p50, col, 0.6)}</div><span class="v">${fmtN(r.homes_in_place.p50)} homes</span></li>
       <li><div><b>Count only what the state gains</b><p>Take out homes that would have been built elsewhere in the state anyway (${fmtPct(med("displacement_share"))}). This is the "net new housing" in the headline.</p>${fbar(r.homes_net_statewide.p50, col)}</div><span class="v">${rng(r.homes_net_statewide)} homes</span></li>
     </ol>
@@ -1329,8 +1329,10 @@ function feeEvidenceHtml(b, R, part = "all") {
       : `<p class="figure" style="margin:var(--space-2) 0 0">+${fmtN(x.p50)} <span class="body">homes</span></p>
       <p class="body-small" style="margin:0">Likely ${fmtN(x.p10)} to ${fmtN(x.p90)}${all ? `; the midpoint equals ${fmtPct(x.p50 / all.p50)} of the ${fmtN(all.p50)} homes expected with no change` : ""}.</p>`}</div>`;
   }).join("");
-  const s1 = `<section><h3 class="h3">${feeDefault() ? "What cutting fees in half would add" : "What the fee change would add"}</h3>
-    <p class="body-small">${esc(OUTCOME_WORDS[o][0])} in ${esc(name)} over ${esc(yrs)}, compared with no change. The Challenge asks every entry to run its benchmark; real fees in most of our states are far lower, so the real cut adds far fewer homes. The fee cut applies to houses and 2–4 unit buildings; apartments of 5 or more aren't modeled.</p>
+  const s1 = `<section><h3 class="h3">${feeDefault() ? "What reducing building fees by 50% would add" : "What the fee change would add"}</h3>
+    <p class="body-small">${feeDefault()
+      ? `We modeled the ${esc(OUTCOME_WORDS[o][0].toLowerCase())} in ${esc(name)} created by reducing building fees by 50%. The Challenge has a $50,000 benchmark, but we found that real fees in ${esc(name)} are far lower.`
+      : `${esc(OUTCOME_WORDS[o][0])} in ${esc(name)} over ${esc(yrs)}, compared with no change.`} The fee cut applies to houses and 2–4 unit buildings; apartments of 5 or more aren't modeled.</p>
     <div class="fee-vers">${tiles}</div></section>`;
   // 2. year by year: each version's added homes, P10–P90 whiskers with the midpoint
   const s2 = `<section><h3 class="h3">Year by year</h3>${feeYearsChart(b, o, shown)}</section>`;
