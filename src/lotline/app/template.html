@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lotline</title>
+<title>Lotline · Housing Reform Model</title>
 <link rel="icon" type="image/svg+xml" href="__FAVICON__">
 <style>
 /*__LOTLINE_TOKENS__*/
@@ -367,7 +367,7 @@ table.checks td:last-child { min-width: 260px; }
     <div class="tabs-row">
       <a href="#results" data-page="results">1. Results</a>
       <a href="#data" data-page="data">2. The data</a>
-      <a href="#trust" data-page="trust">3. The model</a>
+      <a href="#model" data-page="trust">3. The model</a>
     </div>
     <div class="nav-right">
       <label class="picker body-small">State <select id="state" aria-label="State"></select></label>
@@ -601,7 +601,7 @@ uv run lotline results --state XX --role transfer</code></pre>
         <h5>How it works</h5>
         <p class="formula">ADUs a year = lots where allowed × base chance × how much the local rule allows × big-city factor × place's own luck</p>
         <details class="more"><summary>How each part is measured</summary><ul class="body-small steps-list">
-          <li><b>Base chance:</b> about 2 lots in 10,000 a year get an ADU in a suburb whose rules match the reform (2.2 per 10,000 lots; 1.7 to 3.0). <a href="#trust" data-jump="adu-rate-counts" data-model="adu">Where it comes from, in counts</a></li>
+          <li><b>Base chance:</b> about 2 lots in 10,000 a year get an ADU in a suburb whose rules match the reform (2.2 per 10,000 lots; 1.7 to 3.0). <a href="#model" data-jump="adu-rate-counts" data-model="adu">Where it comes from, in counts</a></li>
           <li><b>Local rules:</b> a rule whose only extra condition is that the owner lives there gets the full chance. A rule with other limits (a parking space, a smaller size cap, a permit hearing) reaches about 70% of it. That share is uncertain, so each run draws it, from 40% to 100%.</li>
           <li><b>Big cities and suburbs.</b> Each place gets one of three labels, from national census data only:
             <ul>
@@ -653,7 +653,7 @@ uv run lotline results --state XX --role transfer</code></pre>
         <p class="formula">2–4 unit buildings a year = the place's usual pace + mature rate × eligible lots × how much the rule changed × whether building pays × how far in the reform is</p>
         <details class="more"><summary>How each part is measured</summary><ul class="body-small steps-list">
           <li><b>The usual pace</b> is the place's own 2–4 unit building in the 3 years before the reform, moved with its growth in other homes.</li>
-          <li><b>The mature rate:</b> about 17 new 2–4 unit buildings per 10,000 eligible lots a year once the reform is fully in effect where building just pays. Its range is very wide (1.4 to 190 per 10,000). <a href="#trust" data-jump="mm-rate-counts" data-model="mm">Where it comes from, in counts</a></li>
+          <li><b>The mature rate:</b> about 17 new 2–4 unit buildings per 10,000 eligible lots a year once the reform is fully in effect where building just pays. Its range is very wide (1.4 to 190 per 10,000). <a href="#model" data-jump="mm-rate-counts" data-model="mm">Where it comes from, in counts</a></li>
           <li><b>How far in the reform is:</b> the effect builds up over time, reaching half its full size after about 4.5 years (1 to 6), as in Oregon's places that the state law required to allow it. By the fifth year it is still growing.</li>
           <li><b>Lumpy years:</b> a third or more of these buildings come in projects of three or more, so a place's count swings with whether one large project lands in the window.</li>
           <li><b>What it counts:</b> Census permits for 2–4 unit buildings, the only size reported the same way everywhere. The reform allows up to 6, so this is a floor.</li>
@@ -1194,7 +1194,7 @@ function genericEvidenceHtml(b, d, R) {
 function accuracyHtml(b, d) {
   const key = d === "fees_local_half" ? "fees" : d;
   const what = { adu: "ADU permits", missing_middle: "homes in 2–4 unit buildings", fees: "new homes" }[key] || "homes";
-  const intro = `<p class="body-small" style="margin:0">We coded local rules and permit records for five states (${ACC_STATES}) so that the model learns from a wide range of places: big cities and small towns, fast-growing markets and slow ones. Each state's model is then checked against what that state actually built. <a href="#trust" data-page="trust" data-jump="step-tests">How we built and tested the model</a></p>`;
+  const intro = `<p class="body-small" style="margin:0">We coded local rules and permit records for five states (${ACC_STATES}) so that the model learns from a wide range of places: big cities and small towns, fast-growing markets and slow ones. Each state's model is then checked against what that state actually built. <a href="#model" data-page="trust" data-jump="step-tests">How we built and tested the model</a></p>`;
   const row = (b.scorecard || []).find((r) => r.check_id === `historical_floor:${key}`);
   let check;
   if (row && Number.isFinite(row.value)) {
@@ -1254,7 +1254,7 @@ function evidenceHtml(b, d, R) {
     <ol class="how">
       <li><div><b>Find the lots where an ADU would become legal</b><p>Every single-family lot in ${esc(name)} where the reform allows a backyard home, from county parcel records (or Census counts of houses where a county has none).</p>${fbar(legal && legal.p50, "var(--survey)")}</div><span class="v">${legal ? `${fmtN(legal.p50)} lots` : "–"}</span></li>
       <li><div><b>Keep the lots where building one pays off</b><p>For each place, what an ADU would rent for against what it costs to build and finance (national building costs, local rents and home values, mortgage rates). The range comes from uncertainty in costs and rents.</p>${fbar(pays && pays.p50, "var(--survey)", 0.6)}</div><span class="v">${pays ? `${rng(pays)} lots` : "–"}</span></li>
-      <li><div><b>Apply how often owners actually build</b><p>The building rate for ADUs is a number we derive by looking at how often people build ADUs in other places. Over five years, people build 11 ADUs per 10,000 lots, before a place's own market, building rules and area type adjust it.</p><p class="body-small"><a href="#trust" data-page="trust" data-jump="adu-rate-counts" data-model="adu">How this rate is measured</a></p></div><span class="v">${Number.isFinite(theta) ? `${(theta * 10000).toLocaleString("en-US", { maximumSignificantDigits: 2 })} per 10,000 lots over 5 years` : "–"}</span></li>
+      <li><div><b>Apply how often owners actually build</b><p>The building rate for ADUs is a number we derive by looking at how often people build ADUs in other places. Over five years, people build 11 ADUs per 10,000 lots, before a place's own market, building rules and area type adjust it.</p><p class="body-small"><a href="#model" data-page="trust" data-jump="adu-rate-counts" data-model="adu">How this rate is measured</a></p></div><span class="v">${Number.isFinite(theta) ? `${(theta * 10000).toLocaleString("en-US", { maximumSignificantDigits: 2 })} per 10,000 lots over 5 years` : "–"}</span></li>
       <li><div><b>Turn permits into homes</b><p>Not every permit is finished (${fmtPct(med("completion_factor"))} are), and some ADUs house a relative or are rented short-term rather than adding a home (${fmtPct(med("net_new_share"))} add one).</p>${fbar(r.homes_in_place.p50, scenColor("adu"), 0.6)}</div><span class="v">${fmtN(r.homes_in_place.p50)} homes</span></li>
       <li><div><b>Count only what the state gains</b><p>Take out homes that would have been built elsewhere in the state anyway (${fmtPct(med("displacement_share"))}). This is the "net new housing" in the headline.</p>${fbar(r.homes_net_statewide.p50, scenColor("adu"))}</div><span class="v">${rng(r.homes_net_statewide)} homes</span></li>
     </ol>
@@ -1293,7 +1293,7 @@ function mmHowHtml(b, R) {
     <ol class="how">
       <li><div><b>Find the lots where 2–4 homes would become legal</b><p>Every lot in ${esc(name)} now zoned for one house, from county parcel records (or Census counts of houses where a county has none), less what local rules already allow.</p>${fbar(legal && legal.p50, "var(--survey)")}</div><span class="v">${legal ? `${fmtN(legal.p50)} lots` : "–"}</span></li>
       <li><div><b>Keep the lots where building pays</b><p>For each place, what a small multi-unit building would rent or sell for against what the land and construction cost. The range comes from uncertainty in costs and rents.</p>${fbar(pays && pays.p50, "var(--survey)", 0.6)}</div><span class="v">${pays ? `${rng(pays)} lots` : "–"}</span></li>
-      <li><div><b>Apply how often builders actually build</b><p>Measured from 93 places in our states (most in Oregon) that began allowing 2–4 homes on these lots. The effect builds up over several years, so the fifth year is not yet full speed. The range is very wide, because the effect is not clearly detected yet: in their first years these places built 779 buildings against 862 at their usual pace (three large cities built less, the other 90 places 19% more), so the rate rests on the places that built more. The number at right is this state's added homes over 5 years.</p><p class="body-small"><a href="#trust" data-page="trust" data-jump="mm-rate-counts" data-model="mm">How this rate is measured</a></p></div><span class="v">${per10k(med("theta"))} homes per 10,000 lots over 5 years</span></li>
+      <li><div><b>Apply how often builders actually build</b><p>Measured from 93 places in our states (most in Oregon) that began allowing 2–4 homes on these lots. The effect builds up over several years, so the fifth year is not yet full speed. The range is very wide, because the effect is not clearly detected yet: in their first years these places built 779 buildings against 862 at their usual pace (three large cities built less, the other 90 places 19% more), so the rate rests on the places that built more. The number at right is this state's added homes over 5 years.</p><p class="body-small"><a href="#model" data-page="trust" data-jump="mm-rate-counts" data-model="mm">How this rate is measured</a></p></div><span class="v">${per10k(med("theta"))} homes per 10,000 lots over 5 years</span></li>
       <li><div><b>Turn permits into homes</b><p>Not every permit is finished (${fmtPct(med("completion_factor"))} are), and a new building usually replaces the house on its lot, so only part of each permit is a gain (${fmtPct(med("net_new_share"))} after the houses torn down).</p>${fbar(r.homes_in_place.p50, col, 0.6)}</div><span class="v">${fmtN(r.homes_in_place.p50)} homes</span></li>
       <li><div><b>Count only what the state gains</b><p>Take out homes that would have been built elsewhere in the state anyway (${fmtPct(med("displacement_share"))}). This is the "net new housing" in the headline.</p>${fbar(r.homes_net_statewide.p50, col)}</div><span class="v">${rng(r.homes_net_statewide)} homes</span></li>
     </ol>
@@ -2526,15 +2526,17 @@ async function show(state) {
   wireData();
   drawTornado();
   footer(b);
-  document.title = `Lotline · ${b.meta.state}`;
 }
 
-// ---- pages: one section at a time, chosen by the URL hash (#home, #results, #data, #trust, #add; ?state=XX) --
+// ---- pages: one section at a time, chosen by the URL hash (#home, #results?state=XX, #data, #model, #add) -----
+// The model page's section is "trust" inside the page; its address is #model (old #trust links still open it).
+// Only the results page carries ?state= in the address; any page still reads it if a link has one.
 // "home" is the opening card (no state chosen yet); "add" is the static add-a-state page. Results exist only
 // per state: there is no all-states results page.
 const PAGES = ["home", ...Object.keys(SECTIONS), "add"];
 function route() {
-  const [page, query] = location.hash.replace(/^#/, "").split("?");
+  const [slug, query] = location.hash.replace(/^#/, "").split("?");
+  const page = slug === "model" ? "trust" : slug;
   return { page: PAGES.includes(page) ? page : PAGES[0], state: new URLSearchParams(query || "").get("state") };
 }
 function go(page, scroll = true) {
@@ -2542,7 +2544,8 @@ function go(page, scroll = true) {
   document.querySelectorAll("nav.sections a[data-page]").forEach((a) => {
     if (a.dataset.page === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  history.replaceState(null, "", page === "home" ? "#home" : `#${page}?state=${encodeURIComponent($("state").value)}`);
+  const slug = page === "trust" ? "model" : page;
+  history.replaceState(null, "", page === "results" ? `#results?state=${encodeURIComponent($("state").value)}` : `#${slug}`);
   if (page === "trust") { drawTornado(); drawDeepDive(); }  // measured while visible
   if (page === "data") ensureDashboard();
   if (page === "home") drawMap();
@@ -2562,7 +2565,7 @@ document.addEventListener("click", (e) => {
     if (tab) tab.click();
     const d = $(a.dataset.jump);
     if (d && d.tagName === "DETAILS") d.open = true;
-    if (location.hash.startsWith("#trust") && !a.dataset.page) { e.preventDefault(); d && d.scrollIntoView({ block: "start" }); }
+    if (route().page === "trust" && !a.dataset.page) { e.preventDefault(); d && d.scrollIntoView({ block: "start" }); }
   }
 });
 window.addEventListener("hashchange", () => {

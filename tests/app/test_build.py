@@ -505,9 +505,13 @@ def test_the_app_opens_on_a_card_with_buttons_and_the_map(tmp_path):
 def test_sections_are_separate_pages(tmp_path):
     html = build.build_app([FIXTURE], out_dir=tmp_path, data_summary=None).read_text()
     # one page shown at a time: the opening card first, the others hidden until chosen
-    for page in ("results", "data", "trust"):
+    for page, slug in (("results", "results"), ("data", "data"), ("trust", "model")):
         assert f'id="page-{page}" data-section="{page}" hidden>' in html
-        assert f'href="#{page}" data-page="{page}"' in html
+        assert f'href="#{slug}" data-page="{page}"' in html
+    # the model page's address is #model (#trust still opens it); only results carries ?state=
+    assert 'const page = slug === "model" ? "trust" : slug;' in html
+    assert 'page === "results" ? `#results?state=' in html
+    assert "<title>Lotline · Housing Reform Model</title>" in html and "document.title" not in html
 
 
 def test_add_a_state_button_opens_its_own_page(tmp_path):
