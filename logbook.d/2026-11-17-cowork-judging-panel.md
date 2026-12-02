@@ -1,0 +1,15 @@
+### LB-NNN · 2026-11-17 · Validation: Judging panel run on main @ 59c272f
+- **Question:** How would the entry score today against the Rules §8 rubric, and what should change in the 29 days before Dec 16?
+- **What I did:**
+  - Ran the `/judge all --ref main` panel on a fresh clone of the public repo's `main` at 59c272f (stage build): a gatekeeper and five criterion judges in parallel, then the head judge.
+  - Ran it in the Cowork cloud workspace, not on Ben's Mac, because local `main` was 602 commits behind `origin/main` with uncommitted edits.
+  - Told the usability judge to evaluate the static page (Streamlit was dropped 2026-11-06; its agent file still assumes Streamlit).
+- **Inputs:** clean clone of `main` @ 59c272f; `.claude/judging/RUBRIC.md` and `.claude/agents/judge-*.md`; `HANDOFF.md` §2–3; previous run `reports/judging/2026-10-19-0518-e31b4ed/` (LB-083).
+- **Outputs:** `reports/judging/2026-11-17-1939-59c272f/` (`SCORECARD.md`, `RUN.md`, `judge-gatekeeper.md`, `judge-transparency.md`, `judge-replicability.md`, `judge-usability.md`, `judge-methodology.md`, `judge-policy-insight.md`; gitignored).
+- **Findings:**
+  - Not scored as of today: the Policy Scenario Comparison is 38 words, there is no deck, video or SBOM, `state = ""`, and the Model & Assumptions Overview is about 22,000 words (about 44 pages) against a 25-page limit. Weighted total 64.9/100 today (44.5 on Oct 19), 79.8 at ceiling (72.2).
+  - Engineering is the strength: 2,454 tests pass from a clean clone, 90% coverage, 12 of 13 mutants killed. The losses are in what a judge reads first: a stale README, an Overview that contradicts the config (ADU anchor 0.66 vs 0.224 per 1,000), and a headline that sums three separately run reforms while "combined" is listed as not modelled.
+  - Method points for Ben: the missing-middle range holds the ramp at 4 years (the cause of the St. Paul miss); the Handbook fee cut skips 5+ unit buildings; missing middle counts 2–4 units against the Handbook's 2–6; three commits on `main` are dated 2026-10-08, inside the gap week, with no organizer answer on record.
+- **Decisions:** none taken. Proposed for Ben: choose the benchmark state; record the combined-scenarios decision in HANDOFF (currently only in a code comment); get the organizers' written answer on the gap-week commits.
+- **AI:** Claude (Cowork) ran the panel as seven subagents and checked the scorecard's weighted arithmetic and its main claims (word counts, `state`, README lines, missing SBOM and deck, the Oct 8 commits, the 0.66 anchor) against the clone. Limits: the Official Rules, Handbook, deployed tool and GitHub settings were not reachable, so requirements came from HANDOFF and the tool was judged from the page built from `main` with the synthetic `ZZ` fixture; a server restart interrupted three judges, which were resumed from saved transcripts; the head judge ran on 2026-11-18 after a usage limit stopped the run overnight.
+- **Open / next:** open the live tool and the Rules pages by hand; update `judge-usability.md` for the static page; re-run the panel after the Policy Scenario Comparison and Overview rewrite land.

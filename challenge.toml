@@ -3,7 +3,7 @@
 
 [project]
 name = "lotline"
-stage = "build"                 # build | submission. Set to "submission" before submitting (D1-D3 become hard FAILs)
+stage = "submission"            # build | submission. Set to "submission" before submitting (D1-D3 become hard FAILs)
 state = "MN"                    # benchmark state (Ben, 2026-11-24; issue #40): results added up statewide
 outcome_metric = "permits"      # permits | starts | completions | stock_growth
 outcome_metric_justification = "Permits respond first to a zoning or fee change and are the one outcome measured the same way in every state: the Census Building Permits Survey reports them monthly for every permit-issuing place, split by 1, 2, 3-4 and 5+ unit buildings."   # kept after choosing MN (2026-11-24): BPS permits are reported for every Minnesota permit-issuing place
@@ -19,8 +19,8 @@ setup = "uv sync --frozen"      # single documented setup command (needs uv: htt
 test = "uv run pytest -q -n auto"
 
 [links]
-tool_url = "https://cappellacci.github.io/lotline/"  # deployed tool (Pages, from release app-2026-11-27)
-video_url = ""                  # demo video, no account required, <= 5 min
+tool_url = "https://cappellacci.github.io/lotline/"  # deployed tool (Pages, from release app-2026-12-01)
+video_url = "https://youtu.be/hbL4zAbIZI0"                  # demo video, no account required, <= 5 min
 repo_url = "https://github.com/cappellacci/lotline"   # public GitHub repo (personal account cappellacci)
 
 [docs]
