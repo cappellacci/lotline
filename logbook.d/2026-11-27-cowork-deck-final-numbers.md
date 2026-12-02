@@ -1,0 +1,13 @@
+### LB-NNN · 2026-11-27 · Deliverables: slide deck (D2), numbers and charts moved to release app-2026-11-27
+- **Question:** Do the deck's numbers and charts match the version on GitHub that Ben called final?
+- **What I did:**
+  - Confirmed `main` at bc6489a equals `origin/main`; the published results are release `app-2026-11-27` (bundles run at a42ba31, 2026-11-27). The 14 commits after the tag change text and docs, not results.
+  - Downloaded the six release bundles and `data-summary.json` to a scratch folder outside the repo, built the app page from them at bc6489a (`scripts/build_app.py --from-release`), and captured 18 charts for Minnesota in headless Chrome at 2x.
+  - Replaced every chart in the deck and updated the figures on 21 slides (headline, ADUs, missing middle, fees, need, affordability, range drivers, six states, confidence flag, implications, test count, source lines).
+  - Earlier the same day: comment-by-comment edits with Ben (data levels, tests table, pipeline, data model, architecture, adding a state, titles).
+- **Inputs:** release `app-2026-11-27` assets; `docs/policy_scenario_comparison.md`, `docs/data_provenance.md`, `pyproject.toml`, `src/lotline/app/template.html` on main; LB fragment `2026-11-24-deck-draft-1.md`.
+- **Outputs:** deck artifact https://claude.ai/artifact/6nu9bCYFfpHeuxEoQUQDrf (32 slides). Nothing committed to the repo except this fragment.
+- **Findings:** Minnesota headline is now 1,730 (543 to 8,200); ADUs 230 (122 to 505), missing middle 1,240 (178 to 7,800), fee cut 84 at real fees and 443 at the benchmark. All six states now read "inside the evidence" on the confidence flag (Ohio and Wisconsin were outside on 24 Nov). The affordability chart's axis labels overlap in the app at every width tried; the deck capture hides that axis row.
+- **Decisions:** none.
+- **AI:** Claude (Cowork session) made the edits; each figure was read from the rendered app, the bundles or the docs on main. The updated slides were not re-rendered after publishing.
+- **Open / next:** Ben reviews the confidence-flag slide wording; cut from 32 to 30 slides; export to PDF; commit the two deck fragments through a PR.

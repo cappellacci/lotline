@@ -1,0 +1,12 @@
+### LB-NNN · 2026-11-30 · Deliverables: slide deck (D2) exported as the official PDF at `docs/slides.pdf`
+- **Question:** Is the deck ready to be the official D2 file in the repo (PDF, at most 30 slides)?
+- **What I did:**
+  - 27 Nov, after the numbers update: comment-by-comment edits with Ben (parts slide rebuilt as text boxes, ADU and missing-middle explanations, affordability title, policy cards, pipeline card, closing slide, footer cleaned).
+  - 30 Nov: Ben cut the data-model slide (31 to 30) and exported the deck and the Policy Scenario Comparison to PDF. Renamed them to `docs/slides.pdf` and `docs/policy_scenario_comparison.pdf`, counted pages (30 and 4) and read four slides' text to confirm the final numbers (headline 543 to 8,200, midpoint 1,730).
+  - Ran `python compliance_check.py`: 0 FAIL, D2 PASS (30 pages).
+- **Inputs:** deck artifact https://claude.ai/artifact/6nu9bCYFfpHeuxEoQUQDrf; release `app-2026-11-27`; `challenge.toml` (`slides_pdf`).
+- **Outputs:** `docs/slides.pdf`, `docs/policy_scenario_comparison.pdf`, this fragment and the fragments of 24 and 27 Nov.
+- **Findings:** none.
+- **Decisions:** none. Proposed for HANDOFF: tick D2 once the PR merges.
+- **AI:** Claude (Cowork session) edited the slides with Ben and checked the exported PDF; Ben exported both PDFs. Claude could not push from the session, so Ben or a Claude Code instance opens the PR.
+- **Open / next:** open the PR; record the deck's URL for the submission form; D3 video.

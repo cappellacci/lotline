@@ -1,0 +1,12 @@
+### LB-NNN · 2026-12-02 · Deliverables: demo video (D3) recorded and its URL set in `challenge.toml`
+- **Question:** Where are the demo video's title cards, and is the finished video recorded in the submission manifest?
+- **What I did:**
+  - 1 Dec: located the title cards (a Design artifact, not files in the repo; LB-243).
+  - 2 Dec: Ben recorded and uploaded the video. Drafted a YouTube title and description from `README.md` and `challenge.toml` (not from the video itself).
+  - Set `video_url` in `challenge.toml` to the URL Ben supplied.
+- **Inputs:** `README.md`, `challenge.toml`, LB-243; title cards https://claude.ai/artifact/2dFMJMRZ7XC3eDXG6JLTMJ.
+- **Outputs:** `challenge.toml` (`video_url = "https://youtu.be/hbL4zAbIZI0"`); this fragment.
+- **Findings:** the session could not confirm from outside that the video plays without an account (YouTube returned no metadata to the fetch), nor its length.
+- **Decisions:** none. Proposed for HANDOFF: tick D3 once Ben confirms the two manual checks below.
+- **AI:** Claude (Cowork session) drafted the title and description and edited `challenge.toml`; Ben recorded, uploaded and titled the video. Claude did not commit or push from the session.
+- **Open / next:** Ben to open the link in a private window (D3: no account needed) and confirm it runs 5 minutes or less; commit `challenge.toml` and this fragment through a PR; enter the URL in the submission form; set `stage = "submission"` when the rest is ready.
