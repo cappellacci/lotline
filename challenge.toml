@@ -20,7 +20,7 @@ test = "uv run pytest -q -n auto"
 
 [links]
 tool_url = "https://cappellacci.github.io/lotline/"  # deployed tool (Pages, from release app-2026-12-01)
-video_url = ""                  # demo video, no account required, <= 5 min
+video_url = "https://youtu.be/hbL4zAbIZI0"                  # demo video, no account required, <= 5 min
 repo_url = "https://github.com/cappellacci/lotline"   # public GitHub repo (personal account cappellacci)
 
 [docs]
